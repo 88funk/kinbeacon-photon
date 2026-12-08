@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: kinbeacon-photon
+    runtime: docker
+    rootDir: deploy/photon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    region: frankfurt
+    plan: 2c-4g
+    healthCheckPath: /status
+    disk:
+      name: photon-data
+      mountPath: /var/data
+      sizeGB: 15
+    envVars:
+      - key: JAVA_TOOL_OPTIONS
+        value: -Xms512m -Xmx2g
